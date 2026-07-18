@@ -1,7 +1,6 @@
-const express = require("express");
+// const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
-const path = require("path");
 
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
@@ -39,17 +38,9 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/api/auth", authRoutes);
 app.use("/api/ai", aiRoutes);
 
-// Absolute path to client build folder
-const clientBuildPath = path.join(__dirname, "../client/dist");
-
-// Serve static files
-app.use(express.static(clientBuildPath));
-
-// For any route not starting with /api, send index.html
-app.get("*", (req, res) => {
-  if (!req.path.startsWith("/api")) {
-    res.sendFile(path.join(clientBuildPath, "index.html"));
-  }
+// This service is API-only; the frontend is deployed separately (e.g. Vercel).
+app.get("/", (req, res) => {
+  res.json({ status: "ok", message: "AI Cold Email API is running" });
 });
 
 app.use((err, req, res, next) => {
