@@ -40,8 +40,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/ai", aiRoutes);
 
 // Absolute path to client build folder
-const __dirnamePath = path.resolve();
-const clientBuildPath = path.join(__dirnamePath, "..", "client", "dist");
+const clientBuildPath = path.join(__dirname, "../client/dist");
 
 // Serve static files
 app.use(express.static(clientBuildPath));
